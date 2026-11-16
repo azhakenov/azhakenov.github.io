@@ -1,12 +1,13 @@
 import { highlights } from "@/content/research";
 import { HighlightCard } from "@/components/research/HighlightCard";
 
-/** The card with a figure spans the full width; the text-only cards sit side by side. */
+/** Cards with a figure span the full width; text-only cards pair up, and a lone one spans too. */
 export function SelectedWorkGrid() {
+  const loneTextCard = highlights.filter((h) => !h.image).length === 1;
   return (
     <div className="grid gap-6 md:grid-cols-2">
       {highlights.map((highlight) => (
-        <div key={highlight.title} className={highlight.image ? "md:col-span-2" : undefined}>
+        <div key={highlight.title} className={highlight.image || loneTextCard ? "md:col-span-2" : undefined}>
           <HighlightCard highlight={highlight} />
         </div>
       ))}

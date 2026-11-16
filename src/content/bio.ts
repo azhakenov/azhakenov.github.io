@@ -5,10 +5,9 @@ export const heroSummary =
   "I study quantum impurities at the edge of one-dimensional systems, using exact " +
   "methods: the Bethe ansatz, its thermodynamic extension, and the quantum transfer " +
   "matrix. A single spin at the end of a chain or wire is a qubit coupled to a " +
-  "many-body bath, and it turns out to split the Hilbert space into towers. The " +
-  "splitting explains the impurity entropy and, in spin chains, shows up as a " +
-  "quasi-local conserved charge at the edge. I also study what becomes of impurity " +
-  "entropy once the system is no longer unitary.";
+  "many-body bath, and it turns out to split the Hilbert space into towers, which is " +
+  "what explains its impurity entropy. I also study what becomes of impurity entropy " +
+  "once the system is no longer unitary.";
 
 export const researchOverview = [
   "Take a single spin-1/2 at the edge of a Heisenberg chain or of an interacting " +
@@ -22,12 +21,9 @@ export const researchOverview = [
     "partition function over the towers gives the correct impurity free energy. The " +
     "towers are not a lattice effect: they appear in superconducting wires, " +
     "multichannel Kondo systems, and other field theories as well.",
-  "The towers are more than a way of counting states. In the Heisenberg chain with a " +
-    "boundary impurity, the projector onto the bound-mode tower is an exactly " +
-    "conserved operator localized at the edge, which identifies the quasi-local edge " +
-    "charge found in that chain by Prosen. What makes the charge quasi-local, which " +
-    "other models carry one, and what it does to dynamics near the edge are the " +
-    "questions I am working on now.",
+  "The towers raise a question the thermodynamics alone cannot answer: are they a " +
+    "device for counting states correctly, or something an operator can detect and " +
+    "the dynamics can feel? That is what I am working on now.",
   "A second line of work takes impurity thermodynamics outside unitarity, where every " +
     "proof of the g-theorem stops applying. In exactly solvable PT-symmetric Kondo " +
     "models the same towers seem to decide whether the impurity entropy still flows " +

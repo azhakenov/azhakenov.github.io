@@ -1,7 +1,7 @@
 // Work under way that has no arXiv number yet, following the "current
 // projects" paragraph of the CV. Keep this honest: these are projects, not
-// papers — no titles that imply a preprint exists. The edge-charge project is
-// described under Selected Work (src/content/research.ts), not repeated here.
+// papers — no titles that imply a preprint exists. The edge-charge entry is
+// deliberately brief until the paper is out.
 
 export interface InProgressItem {
   title: string;
@@ -10,6 +10,12 @@ export interface InProgressItem {
 }
 
 export const inProgress: InProgressItem[] = [
+  {
+    title: "Hilbert-space splitting and a quasi-local edge charge",
+    collaborators: "with P. Kattel and N. Andrei, in preparation",
+    description:
+      "What the towers of the boundary-impurity Heisenberg chain mean at the level of operators, and what that implies for dynamics near the edge.",
+  },
   {
     title: "Impurity entropy of su(n) Kondo models in higher representations",
     description:

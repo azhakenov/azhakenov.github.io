@@ -32,16 +32,6 @@ Summing over the towers gives the correct impurity free energy, and accounts for
       "Plot of impurity residual entropy versus temperature on a log scale, for four boundary-parameter values: all curves rise from ln(√3) at low temperature toward ln 2 at high temperature, with the largest parameter value briefly overshooting ln 2 before settling back down.",
   },
   {
-    title: "A quasi-local charge at the edge",
-    description: `Are the towers a device for counting states, or something an operator can detect? For the same Heisenberg chain, Prosen found an exactly conserved quasi-local edge operator that appears above a critical impurity coupling, and left open why it exists.
-
-We identify it as the edge charge Q = 4P − 1, where P projects onto the tower built on the boundary bound mode. The threshold is the coupling at which that tower appears, the tower holds a quarter of the Hilbert space, and in exact diagonalization P is exponentially localized at the edge. Which other models with towers carry such a charge is open.`,
-    links: [
-      { label: "Prosen's edge mode — arXiv:2603.17835", url: "https://arxiv.org/abs/2603.17835" },
-    ],
-    status: "With P. Kattel and N. Andrei, in preparation.",
-  },
-  {
     title: "Impurity entropy beyond unitarity",
     description: `For a unitary boundary the g-theorem makes the boundary entropy decrease along the renormalization-group flow, and every proof of it rests on unitarity. We ask what survives without it, in PT-symmetric Kondo models that remain exactly solvable.
 
