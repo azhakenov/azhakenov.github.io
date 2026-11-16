@@ -1,6 +1,7 @@
-// Work under way that has no arXiv number yet. Drawn from the CV's "current
-// projects" and the Harvard research proposal. Keep this honest: these are
-// projects, not papers — no titles that imply a preprint exists.
+// Work under way that has no arXiv number yet, following the "current
+// projects" paragraph of the CV. Keep this honest: these are projects, not
+// papers — no titles that imply a preprint exists. The edge-charge project is
+// described under Selected Work (src/content/research.ts), not repeated here.
 
 export interface InProgressItem {
   title: string;
@@ -10,25 +11,26 @@ export interface InProgressItem {
 
 export const inProgress: InProgressItem[] = [
   {
-    title: "The quasi-local edge charge behind the split Hilbert space",
+    title: "Impurity entropy of su(n) Kondo models in higher representations",
     description:
-      "Exact diagonalization shows that the projector onto the boundary-string tower is an exponentially localized edge operator, with an operator Schmidt rank that saturates and a Pauli-string weight decaying away from the edge. The open question is dynamical, and needs matrix-product methods to reach the sizes and times where it can be answered: does an impurity-generated quasi-local charge obstruct thermalization near the edge?",
+      "Higher-rank Kondo physics has mostly been studied with impurity and bulk in the fundamental representation. Using the classical fusion construction of su(n) R-matrices (Kulish, Reshetikhin, Sklyanin), I am computing the impurity entropy for impurities in antisymmetric representations. The SU(3) chain with a boundary impurity gives a critical ratio of impurity to bulk coupling, 4/3, separating collective screening from screening by a localized bound state.",
   },
   {
-    title: "Integrable Kondo models in higher representations of su(n)",
-    description:
-      "Higher-rank Kondo physics has mostly been studied with impurity and bulk in the fundamental representation. I construct the antisymmetric higher representations by fusion of fundamental R-matrices, and have verified the Yang–Baxter equation for the (2,1) representation of su(3). The SU(3) chain with a boundary impurity gives a critical coupling ratio separating collective screening from screening by a localized bound state — a number that alkaline-earth atoms in optical lattices could be used to look for.",
-  },
-  {
-    title: "Real-time Kondo dynamics by influence matrix",
+    title: "Kondo effect under weak Floquet measurement",
     collaborators: "with the group of J. H. Pixley",
     description:
-      "An influence-matrix approach to impurity dynamics in real time, which works because the temporal entanglement of the impurity's influence functional stays low. Both this and the quantum transfer matrix obtain the impurity as a boundary condition in a rotated channel, one in real time and one in imaginary time; whether they are the same construction at two orientations of the contour is open.",
+      "The impurity in a Kondo model is measured weakly and periodically. The question is whether local monitoring of the impurity alone can drive a measurement-induced transition.",
   },
   {
     title: "Integrable structure of time-dependent BCS systems",
     collaborators: "with E. A. Yuzbashyan",
     description:
       "Non-equilibrium dynamics of time-dependent BCS systems and their relation to the Knizhnik–Zamolodchikov equations, extending the integrable structure from SU(2) to SU(3)-symmetric pairing models. Separately, a discrete-time path-integral treatment of functional determinants in Migdal–Eliashberg theory.",
+  },
+  {
+    title: "Strongly correlated methods for large neural networks",
+    collaborators: "with A. V. Morozov, since August 2026",
+    description:
+      "Large neural networks are highly connected, statistically correlated systems. We apply methods developed for strongly correlated systems in condensed matter and statistical physics to understand how they learn.",
   },
 ];

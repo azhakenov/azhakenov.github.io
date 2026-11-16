@@ -10,6 +10,13 @@ export interface Talk {
 
 export const talks: Talk[] = [
   {
+    title: "Impurity entropy beyond unitarity",
+    event: "Mathematical Physics Seminar, UCLA",
+    location: "Los Angeles, CA",
+    date: "November 2026",
+    type: "Invited Seminar",
+  },
+  {
     title: "Dynamics and thermodynamics of quantum impurities at the edge of spin chains",
     event: "APS Global Physics Summit",
     location: "Denver, CO",

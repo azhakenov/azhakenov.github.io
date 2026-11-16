@@ -1,34 +1,29 @@
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/layout/Seo";
 import { ResearchHeader } from "@/components/research/Header";
-import { Metrics } from "@/components/research/Metrics";
 import { Overview } from "@/components/research/Overview";
-import { Areas } from "@/components/research/Areas";
-import { Highlights } from "@/components/research/Highlights";
+import { SelectedWorkGrid } from "@/components/research/SelectedWorkGrid";
 import { Publications } from "@/components/research/Publications";
 import { InProgress } from "@/components/research/InProgress";
 import { Talks } from "@/components/research/Talks";
-import { Experience } from "@/components/research/Experience";
-import { Education } from "@/components/research/Education";
-import { Awards } from "@/components/research/Awards";
-import { QuickJumpNav } from "@/components/research/QuickJumpNav";
 
 const Research = () => {
   return (
     <Layout>
       <Seo path="/research" />
-      <QuickJumpNav />
       <ResearchHeader />
-      <Metrics />
       <Overview />
-      <Areas />
-      <Highlights />
+      <section id="selected-work" className="pb-14 bg-background scroll-mt-20">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-display text-3xl font-bold mb-8">Selected Work</h2>
+            <SelectedWorkGrid />
+          </div>
+        </div>
+      </section>
       <Publications />
       <InProgress />
       <Talks />
-      <Experience />
-      <Education />
-      <Awards />
     </Layout>
   );
 };

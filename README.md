@@ -1,4 +1,4 @@
-# abayzhakenov.com
+# azhakenov.github.io
 
 Personal / academic site for Abay Zhakenov — PhD candidate in theoretical
 condensed-matter physics, Rutgers University. Static site, no backend, no
@@ -52,7 +52,7 @@ treat those as "verify manually," not as confirmed-dead.
 The site is built to work from any of the three standard GitHub Pages setups
 without a code change — see `src/config/site.ts` and `vite.config.ts`.
 Default is root-relative (`base: "/"`), which covers a user site
-(`abayzhakenov.github.io`) or a custom domain (`abayzhakenov.com`). For a
+(`azhakenov.github.io`) or a custom domain (`abayzhakenov.com`). For a
 project repo instead, set `VITE_BASE_PATH=/<repo-name>/` when building, and
 update `basename` accordingly (it already reads from the same value) and the
 redirect target in `public/404.html`.

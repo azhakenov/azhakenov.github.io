@@ -1,37 +1,4 @@
 import multichannelScKondo from "@/assets/multichannel-sc-kondo.png";
-import colorScKondo from "@/assets/color-sc-kondo.png";
-
-export interface ResearchArea {
-  title: string;
-  description: string;
-}
-
-export const researchAreas: ResearchArea[] = [
-  {
-    title: "Integrability & Exact Methods",
-    description: "Bethe ansatz, thermodynamic Bethe ansatz, and quantum transfer matrix techniques",
-  },
-  {
-    title: "Quantum Impurity & Boundary Problems",
-    description: "Kondo screening, boundary bound modes, and impurity entropy in strongly correlated hosts",
-  },
-  {
-    title: "One-Dimensional Correlated Systems",
-    description: "Spin chains, superconducting wires, and higher-rank su(n) models",
-  },
-  {
-    title: "Boundary Conformal Field Theory",
-    description: "Fixed points and boundary states of critical one-dimensional systems",
-  },
-  {
-    title: "Non-Hermitian & Monitored Dynamics",
-    description: "Dissipative and PT-symmetric impurities, and impurities under continuous measurement",
-  },
-  {
-    title: "Tensor-Network Methods",
-    description: "Matrix-product benchmarks and influence-matrix calculations of real-time dynamics",
-  },
-];
 
 export interface HighlightLink {
   label: string;
@@ -42,36 +9,47 @@ export interface Highlight {
   title: string;
   description: string;
   links: HighlightLink[];
-  image: string;
-  imageAlt: string;
+  /** Short line under the links, e.g. where the work stands or was presented. */
+  status?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export const highlights: Highlight[] = [
   {
-    title: "Thermodynamic Bethe Ansatz for open boundary systems with boundary bound modes",
-    description: `We worked out a systematic Thermodynamic Bethe Ansatz for integrable systems with open boundaries that support boundary bound modes — localized states the boundary interaction generates on its own. The formulation lets us treat boundary impurities in exactly the regime where those states appear.
+    title: "Thermodynamics in a split Hilbert space",
+    description: `At a critical coupling, an impurity at the edge of a chain or a one-dimensional superconductor binds a mode of its own. The Hilbert space then splits into towers of states built on distinct boundary configurations, each with finite thermodynamic weight, and the standard thermodynamic Bethe ansatz misses them.
 
-We then used it to compute the impurity residual entropy, which is accessible in experiment, for a single superconducting wire, its multi-lead generalization, the Heisenberg spin chain, and higher-spin chains (in preparation).`,
+Summing over the towers gives the correct impurity free energy, and accounts for the non-monotonic impurity entropy seen numerically at strong coupling. We worked this out for a superconducting wire, its multichannel version, the Heisenberg chain, and the spin-s chain.`,
     links: [
-      { label: "Single superconducting wire", url: "https://arxiv.org/abs/2508.19330" },
-      { label: "Multi-lead generalization", url: "https://arxiv.org/abs/2512.11965" },
-      { label: "Heisenberg spin chain", url: "https://arxiv.org/abs/2508.19334" },
+      { label: "One-dimensional superconductor — Phys. Rev. B 113, 195155", url: "https://arxiv.org/abs/2508.19330" },
+      { label: "Multichannel leads — Phys. Rev. B 113, 165130", url: "https://arxiv.org/abs/2512.11965" },
+      { label: "Heisenberg chain — arXiv:2508.19334", url: "https://arxiv.org/abs/2508.19334" },
+      { label: "Kondo spin-s chain — arXiv:2608.12453", url: "https://arxiv.org/abs/2608.12453" },
     ],
     image: multichannelScKondo,
     imageAlt:
       "Plot of impurity residual entropy versus temperature on a log scale, for four boundary-parameter values: all curves rise from ln(√3) at low temperature toward ln 2 at high temperature, with the largest parameter value briefly overshooting ln 2 before settling back down.",
   },
   {
-    title: "Competition between superconductivity and the Kondo effect",
-    description: `A Bethe Ansatz treatment of the Kondo effect in strongly interacting superconductors, where screening and pairing compete and the phase structure that comes out is not the conventional one.
+    title: "A quasi-local charge at the edge",
+    description: `Are the towers a device for counting states, or something an operator can detect? For the same Heisenberg chain, Prosen found an exactly conserved quasi-local edge operator that appears above a critical impurity coupling, and left open why it exists.
 
-Two applications: Kondo overscreening driven by a spin-1 superconducting wire, and a heavy-quark impurity at the edge of a bulk color superconductor. Both flow to nontrivial fixed points, with the impurity dynamics set by the competition between energy scales.`,
+We identify it as the edge charge Q = 4P − 1, where P projects onto the tower built on the boundary bound mode. The threshold is the coupling at which that tower appears, the tower holds a quarter of the Hilbert space, and in exact diagonalization P is exponentially localized at the edge. Which other models with towers carry such a charge is open.`,
     links: [
-      { label: "Kondo overscreening in a spin-1 superconducting wire (Phys. Rev. B)", url: "https://doi.org/10.1103/rg1x-bztv" },
-      { label: "Heavy quark impurity in a color superconductor (Phys. Rev. D)", url: "https://doi.org/10.1103/q6kz-2vl2" },
+      { label: "Prosen's edge mode — arXiv:2603.17835", url: "https://arxiv.org/abs/2603.17835" },
     ],
-    image: colorScKondo,
-    imageAlt:
-      "Renormalization-group flow diagram in the coupling plane (g, J): three families of flow lines, separated by dashed separatrix curves, run toward different fixed points depending on the initial couplings.",
+    status: "With P. Kattel and N. Andrei, in preparation.",
+  },
+  {
+    title: "Impurity entropy beyond unitarity",
+    description: `For a unitary boundary the g-theorem makes the boundary entropy decrease along the renormalization-group flow, and every proof of it rests on unitarity. We ask what survives without it, in PT-symmetric Kondo models that remain exactly solvable.
+
+The entropy flow stays monotonic while the spectrum is real and a single tower survives. Once the spectrum splits into several towers the flow overshoots and undershoots, while still connecting the same fixed points as the Hermitian flow.`,
+    links: [
+      { label: "PT-symmetric quantum impurity model — arXiv:2606.28495", url: "https://arxiv.org/abs/2606.28495" },
+      { label: "PT-symmetric multichannel Kondo — arXiv:2608.04083", url: "https://arxiv.org/abs/2608.04083" },
+    ],
+    status: "Mathematical Physics Seminar, UCLA, November 2026.",
   },
 ];

@@ -9,9 +9,14 @@ export const profile = {
   advisor: "Natan Andrei",
 };
 
-// Build-time stamp from public/cv.pdf's mtime (see vite.config.ts) so the
-// "last updated" line can never drift from the file it describes.
-export const cvUpdated = __CV_UPDATED__;
+// Month the PDF in public/cv.pdf was last replaced. Update this by hand when
+// dropping in a new CV: a file mtime is reset on every CI checkout, so it
+// cannot be trusted for this.
+export const cvUpdated = "November 2026";
+
+// Shown under the name on the homepage. Set to null once the search is over.
+export const marketLine: string | null =
+  "On the postdoc market for positions starting Fall 2027.";
 
 export const scholarUrl: string | null = "https://scholar.google.com/citations?user=9oRfzvsAAAAJ&hl=en";
 

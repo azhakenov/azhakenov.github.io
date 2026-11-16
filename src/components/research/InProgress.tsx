@@ -5,10 +5,7 @@ export function InProgress() {
     <section id="in-progress" className="py-14 bg-background scroll-mt-20">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-display text-3xl font-bold mb-2">Work in Progress</h2>
-          <p className="text-sm text-muted-foreground mb-8">
-            Projects under way, without preprints yet.
-          </p>
+          <h2 className="font-display text-3xl font-bold mb-8">Work in Progress</h2>
 
           <div className="divide-y divide-border/50">
             {inProgress.map((item) => (

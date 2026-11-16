@@ -7,7 +7,6 @@ const navigation = {
     { name: "Research", href: "/research", internal: true },
     { name: "Teaching", href: "/teaching", internal: true },
     { name: "About", href: "/about", internal: true },
-    { name: "Sports", href: "/about#sports", internal: true },
     { name: "CV", href: links.cv, internal: false },
   ],
   social: [
