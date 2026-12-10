@@ -18,12 +18,10 @@ export function Header() {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-lg">
-      <nav className="container mx-auto flex items-center justify-between px-4 py-4 lg:px-8">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur">
+      <nav className="container mx-auto flex items-center justify-between px-4 py-3 lg:px-8">
         <Link to="/" className="flex items-center gap-2">
-          <span className="font-display text-2xl font-bold text-foreground">
-            Abay <span className="text-primary">Zhakenov</span>
-          </span>
+          <span className="text-xl font-semibold text-foreground">Abay Zhakenov</span>
         </Link>
 
         <div className="hidden lg:flex lg:items-center lg:gap-1">
@@ -32,10 +30,10 @@ export function Header() {
               key={item.name}
               to={item.href}
               className={cn(
-                "px-4 py-2 text-sm font-medium transition-colors rounded-lg",
+                "px-3 py-2 underline-offset-8 decoration-2",
                 location.pathname === item.href
-                  ? "text-primary bg-primary/10"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted",
+                  ? "text-foreground underline decoration-accent"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {item.name}
@@ -45,7 +43,7 @@ export function Header() {
             href={links.cv}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 px-4 py-2 text-sm font-semibold text-primary-foreground bg-primary rounded-lg hover:bg-primary/90 transition-colors"
+            className="ml-2 rounded-sm border border-primary px-3 py-1 font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
           >
             CV
           </a>

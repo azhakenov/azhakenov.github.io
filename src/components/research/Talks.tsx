@@ -13,7 +13,7 @@ export function Talks() {
                 <div>
                   <p className="font-display text-lg font-semibold leading-snug">{talk.title}</p>
                   <p className="text-sm text-muted-foreground">
-                    {talk.type} ·{" "}
+                    {talk.type},{" "}
                     {talk.link ? (
                       <a href={talk.link} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
                         {talk.event}
@@ -21,9 +21,9 @@ export function Talks() {
                     ) : (
                       talk.event
                     )}
-                    {" · "}
+                    {", "}
                     {talk.location}
-                    {talk.note ? ` · ${talk.note}` : ""}
+                    {talk.note ? `. ${talk.note}.` : ""}
                   </p>
                 </div>
               </li>

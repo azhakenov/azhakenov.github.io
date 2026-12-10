@@ -1,40 +1,34 @@
-import { ExternalLink } from "lucide-react";
 import type { Highlight } from "@/content/research";
 
 export function HighlightCard({ highlight }: { highlight: Highlight }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border/70 bg-card md:flex-row">
-      {highlight.image && (
-        <div className="flex items-center justify-center bg-white p-4 md:w-2/5">
-          <img
-            src={highlight.image}
-            alt={highlight.imageAlt ?? ""}
-            className="h-auto max-h-72 w-full object-contain"
-            loading="lazy"
-          />
-        </div>
-      )}
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl font-semibold mb-3">{highlight.title}</h3>
-        <div className="text-muted-foreground leading-relaxed whitespace-pre-line">{highlight.description}</div>
+    <article className="grid gap-x-10 gap-y-5 border-t border-border pt-7 md:grid-cols-[minmax(0,40rem)_1fr]">
+      <div>
+        <h3 className="mb-3 text-2xl font-semibold">{highlight.title}</h3>
+        <div className="whitespace-pre-line">{highlight.description}</div>
         {(highlight.links.length > 0 || highlight.status) && (
-          <div className="mt-auto pt-4 space-y-1.5 text-sm">
+          <ul className="mt-4 space-y-1 text-[0.95rem]">
             {highlight.links.map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-1.5 text-primary hover:underline"
-              >
-                <ExternalLink className="mt-1 h-3 w-3 shrink-0" />
-                <span>{link.label}</span>
-              </a>
+              <li key={link.url}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+                >
+                  {link.label}
+                </a>
+              </li>
             ))}
-            {highlight.status && <p className="text-muted-foreground italic">{highlight.status}</p>}
-          </div>
+            {highlight.status && <li className="italic text-muted-foreground">{highlight.status}</li>}
+          </ul>
         )}
       </div>
+      {highlight.image && (
+        <div className="self-start rounded-sm bg-white p-3 md:max-w-sm">
+          <img src={highlight.image} alt={highlight.imageAlt ?? ""} className="h-auto w-full" loading="lazy" />
+        </div>
+      )}
     </article>
   );
 }

@@ -53,10 +53,12 @@ export default {
         sage: "hsl(var(--sage-green))",
         "soft-blue": "hsl(var(--soft-blue))",
         golden: "hsl(var(--golden))",
+        impurity: "hsl(var(--impurity))",
+        spinon: "hsl(var(--spinon))",
       },
       fontFamily: {
-        display: ["Cormorant Garamond", "serif"],
-        body: ["Source Sans 3", "sans-serif"],
+        display: ["STIX Two Text Variable", "STIX Two Text", "serif"],
+        body: ["STIX Two Text Variable", "STIX Two Text", "serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

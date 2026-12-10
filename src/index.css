@@ -4,108 +4,101 @@
 
 @layer base {
   :root {
-    /* Warm & Personal Light Theme */
-    --background: 30 25% 97%;
-    --foreground: 25 30% 12%;
+    /* Cool paper, indigo ink. The palette is taken from the curves in the
+       impurity-entropy figures: navy for the bulk, pink for the impurity. */
+    --background: 223 47% 97%;
+    --foreground: 233 45% 16%;
 
-    --card: 30 20% 99%;
-    --card-foreground: 25 30% 12%;
+    --card: 220 60% 99%;
+    --card-foreground: 233 45% 16%;
 
-    --popover: 30 20% 99%;
-    --popover-foreground: 25 30% 12%;
+    --popover: 220 60% 99%;
+    --popover-foreground: 233 45% 16%;
 
-    /* Warm terracotta primary */
-    --primary: 18 65% 45%;
-    --primary-foreground: 30 25% 98%;
+    --primary: 234 54% 40%;
+    --primary-foreground: 223 47% 97%;
 
-    /* Soft sage secondary */
-    --secondary: 145 20% 92%;
-    --secondary-foreground: 145 25% 25%;
+    --secondary: 234 45% 93%;
+    --secondary-foreground: 234 54% 32%;
 
-    --muted: 30 15% 92%;
-    /* 45% lightness measured ~4.4:1 against --background — under the 4.5:1
-       AA threshold for normal text. 38% clears it (~5.8:1) while keeping the
-       same hue/saturation. Dark mode's muted-foreground is unaffected (~6.6:1). */
-    --muted-foreground: 25 15% 38%;
+    --muted: 222 39% 94%;
+    --muted-foreground: 229 18% 40%;
 
-    /* Warm gold accent */
-    --accent: 38 70% 55%;
-    --accent-foreground: 25 30% 12%;
+    --accent: 333 65% 51%;
+    --accent-foreground: 223 47% 97%;
 
     --destructive: 0 72% 51%;
-    --destructive-foreground: 30 25% 98%;
+    --destructive-foreground: 223 47% 97%;
 
-    --border: 30 20% 88%;
-    --input: 30 20% 88%;
-    --ring: 18 65% 45%;
+    --border: 224 29% 86%;
+    --input: 224 29% 86%;
+    --ring: 234 54% 40%;
 
-    --radius: 0.75rem;
+    --radius: 0.25rem;
 
-    /* Custom colors */
-    --warm-cream: 35 40% 95%;
-    --warm-brown: 25 35% 25%;
-    --sage-green: 145 25% 40%;
-    --soft-blue: 210 35% 55%;
-    --golden: 38 70% 55%;
-    
-    /* Gradients */
-    --gradient-warm: linear-gradient(135deg, hsl(30 25% 97%) 0%, hsl(35 40% 95%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(18 65% 45%) 0%, hsl(38 70% 55%) 100%);
+    /* Spin-chain figure */
+    --spin-up: 234 54% 36%;
+    --spin-down: 229 48% 66%;
+    --impurity: 333 65% 51%;
+    --spinon: 257 46% 55%;
 
-    /* Shadows */
-    --shadow-soft: 0 4px 20px -4px hsl(25 30% 12% / 0.08);
-    --shadow-medium: 0 8px 30px -6px hsl(25 30% 12% / 0.12);
-    --shadow-glow: 0 0 40px hsl(18 65% 45% / 0.15);
+    /* Legacy names still used by the teaching pages */
+    --warm-cream: 222 39% 94%;
+    --warm-brown: 233 45% 22%;
+    --sage-green: 257 46% 50%;
+    --soft-blue: 234 54% 45%;
+    --golden: 333 65% 46%;
+
+    --gradient-warm: none;
+    --gradient-accent: none;
+
+    --shadow-soft: 0 1px 2px hsl(233 45% 16% / 0.06), 0 8px 24px -12px hsl(233 45% 16% / 0.18);
+    --shadow-medium: 0 2px 4px hsl(233 45% 16% / 0.08), 0 16px 32px -16px hsl(233 45% 16% / 0.25);
+    --shadow-glow: 0 0 0 transparent;
   }
 
   .dark {
-    /* Warm & Personal Dark Theme */
-    --background: 25 25% 8%;
-    --foreground: 30 20% 92%;
+    --background: 233 52% 11%;
+    --foreground: 230 50% 93%;
 
-    --card: 25 20% 12%;
-    --card-foreground: 30 20% 92%;
+    --card: 233 46% 15%;
+    --card-foreground: 230 50% 93%;
 
-    --popover: 25 20% 12%;
-    --popover-foreground: 30 20% 92%;
+    --popover: 233 46% 15%;
+    --popover-foreground: 230 50% 93%;
 
-    /* Warm terracotta primary (lighter for dark mode) */
-    --primary: 18 55% 60%;
-    --primary-foreground: 25 25% 8%;
+    --primary: 233 100% 82%;
+    --primary-foreground: 233 52% 11%;
 
-    /* Sage secondary for dark */
-    --secondary: 145 15% 18%;
-    --secondary-foreground: 145 20% 80%;
+    --secondary: 233 40% 22%;
+    --secondary-foreground: 233 100% 88%;
 
-    --muted: 25 15% 18%;
-    --muted-foreground: 30 15% 60%;
+    --muted: 233 38% 19%;
+    --muted-foreground: 230 28% 74%;
 
-    /* Warm gold accent */
-    --accent: 38 60% 50%;
-    --accent-foreground: 25 25% 8%;
+    --accent: 334 100% 72%;
+    --accent-foreground: 233 52% 11%;
 
-    --destructive: 0 62% 40%;
-    --destructive-foreground: 30 20% 92%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 230 50% 93%;
 
-    --border: 25 15% 20%;
-    --input: 25 15% 20%;
-    --ring: 18 55% 60%;
+    --border: 233 35% 26%;
+    --input: 233 35% 26%;
+    --ring: 233 100% 82%;
 
-    /* Custom colors - dark mode */
-    --warm-cream: 30 15% 15%;
-    --warm-brown: 30 20% 75%;
-    --sage-green: 145 20% 55%;
-    --soft-blue: 210 30% 60%;
-    --golden: 38 60% 55%;
-    
-    /* Gradients - dark mode */
-    --gradient-warm: linear-gradient(135deg, hsl(25 25% 8%) 0%, hsl(25 20% 12%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(18 55% 60%) 0%, hsl(38 60% 50%) 100%);
+    --spin-up: 233 100% 86%;
+    --spin-down: 232 45% 58%;
+    --impurity: 334 100% 72%;
+    --spinon: 255 100% 82%;
 
-    /* Shadows - dark mode */
-    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
-    --shadow-medium: 0 8px 30px -6px hsl(0 0% 0% / 0.4);
-    --shadow-glow: 0 0 40px hsl(18 55% 60% / 0.2);
+    --warm-cream: 233 38% 19%;
+    --warm-brown: 230 40% 82%;
+    --sage-green: 255 100% 82%;
+    --soft-blue: 233 100% 82%;
+    --golden: 334 100% 72%;
+
+    --shadow-soft: 0 8px 24px -12px hsl(0 0% 0% / 0.5);
+    --shadow-medium: 0 16px 32px -16px hsl(0 0% 0% / 0.6);
   }
 }
 
@@ -114,37 +107,41 @@
     @apply border-border;
   }
 
+  html {
+    font-size: 17px;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: "STIX Two Text Variable", "STIX Two Text", "Times New Roman", serif;
+    line-height: 1.6;
+    font-variant-numeric: oldstyle-nums proportional-nums;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: inherit;
     @apply font-semibold tracking-tight;
+    font-variant-numeric: lining-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: inherit;
   }
   
   .font-body {
-    font-family: 'Source Sans 3', sans-serif;
-  }
-
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-accent);
+    font-family: inherit;
   }
 
   .bg-gradient-warm {
-    background: var(--gradient-warm);
-  }
-
-  .bg-gradient-accent {
-    background: var(--gradient-accent);
+    background: hsl(var(--card));
+    border-bottom: 1px solid hsl(var(--border));
   }
 
   .shadow-soft {
@@ -169,4 +166,47 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+/* Coupling slider under the spin-chain figure */
+.coupling-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+.coupling-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    hsl(var(--spin-up) / 0.55) 0 calc((4 / 3 - 0.2) / 2.8 * 100%),
+    hsl(var(--impurity)) calc((4 / 3 - 0.2) / 2.8 * 100%) 100%
+  );
+}
+.coupling-slider::-moz-range-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    hsl(var(--spin-up) / 0.55) 0 calc((4 / 3 - 0.2) / 2.8 * 100%),
+    hsl(var(--impurity)) calc((4 / 3 - 0.2) / 2.8 * 100%) 100%
+  );
+}
+.coupling-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: hsl(var(--impurity));
+  border: 2px solid hsl(var(--background));
+  box-shadow: 0 0 0 1px hsl(var(--impurity));
+}
+.coupling-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: hsl(var(--impurity));
+  border: 2px solid hsl(var(--background));
+  box-shadow: 0 0 0 1px hsl(var(--impurity));
 }

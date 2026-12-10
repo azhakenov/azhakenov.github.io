@@ -41,7 +41,7 @@ const About = () => {
                     <p className="font-semibold">{item.degree}</p>
                     <p className="text-sm text-muted-foreground">
                       {item.institution}, {item.period}
-                      {item.advisor ? ` · Advisor: ${item.advisor}` : ""}
+                      {item.advisor ? `. Advisor: ${item.advisor}` : ""}
                     </p>
                   </li>
                 ))}

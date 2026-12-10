@@ -2,15 +2,15 @@ import { news } from "@/content/news";
 
 export function News() {
   return (
-    <section className="py-12 bg-background">
+    <section className="py-14">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="font-display text-2xl font-bold mb-5">News</h2>
-          <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[6.5rem_1fr]">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-6 text-3xl font-semibold">News</h2>
+          <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-[6rem_minmax(0,40rem)]">
             {news.map((item) => (
               <div key={item.text} className="contents">
-                <dt className="text-sm font-semibold text-primary sm:pt-0.5">{item.date}</dt>
-                <dd className="text-muted-foreground leading-relaxed">
+                <dt className="text-muted-foreground lining-nums">{item.date}</dt>
+                <dd>
                   {item.text}
                   {item.link && (
                     <>
@@ -19,7 +19,7 @@ export function News() {
                         href={item.link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-primary hover:underline whitespace-nowrap"
+                        className="whitespace-nowrap text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
                       >
                         {item.link.label}
                       </a>
