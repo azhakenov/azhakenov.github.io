@@ -12,23 +12,42 @@ figure{background:#eef5f5;margin:42px 0 0;padding:30px 0 24px;border-block:1px s
 button{font:500 .95rem system-ui;color:#163b50;background:transparent;border:1px solid #9fb8c0;padding:8px 15px;cursor:pointer;border-radius:4px}
 #flip,button:hover{background:#163b50;color:white}#flip:hover{background:#226178}
 canvas{height:260px;margin:0;touch-action:pan-y;cursor:pointer}
-.adjust{max-width:590px;font-weight:500;font-size:1rem}.track{position:relative;flex:1;min-width:112px;display:flex}
-input{width:100%;margin:0;accent-color:#146077;cursor:pointer}.track span{position:absolute;left:calc(40.476% + 1.5px);transform:translateX(-50%);top:100%;font:italic 15px Georgia}
-output{font-variant-numeric:tabular-nums;width:70px}#phase{margin-top:26px}figcaption p{font-size:1rem;margin:3px 0}
-@media(max-width:550px){.track{order:3;flex-basis:100%}#controls h3{font-size:1.4rem}button{padding:7px 10px}.buttons{gap:6px}nav{flex-wrap:wrap}}
+
+#chain{height:244px;cursor:crosshair}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:8%;font-size:1rem}
+.sliders label,.ends{display:flex;justify-content:space-between;align-items:center}
+.sliders input{margin:10px 0 0}
+.sliders output{width:auto;font-variant-numeric:tabular-nums}
+#coupling{width:calc(88.889% + 16px);display:block;margin:10px auto 0}
+#stops{display:grid;grid-template-columns:repeat(9,1fr)}
+#stops button,.ends{padding:5px 0;border:0;font:14px system-ui;color:#385564}
+#stops button:hover,#stops button[aria-pressed=true]{background:#163b50;color:white}
+figcaption p{font-size:1rem;margin:5px 0}#phase{margin-top:16px;font-weight:600}
+figure details{margin-top:16px;padding-top:12px}figure details p{margin:12px 0;max-width:78ch}
+@media(max-width:720px){.sliders{grid-template-columns:1fr;gap:12px}#controls h3{font-size:1.45rem}#stops button{font-size:13px}button{padding:8px 10px}nav{flex-wrap:wrap}}
 </style>
 <header id=home><a class=brand href="#home"><svg viewBox="0 0 52 40" fill=none stroke=currentColor stroke-width="1.6"><path d="M1 20C14 20 12 3 20 3S31 37 38 37S43 20 51 20M1 20C14 20 12 37 20 37S31 3 38 3S43 20 51 20M1 20Q10 20 17 14T33 23T51 20"/></svg>Abay Zhakenov</a><nav><a href="#research">Research</a><a href="#papers">Publications</a><a href="#teaching">Teaching</a><a href="#about">About</a><a href="cv.pdf">CV</a></nav></header>
 <div class=intro><div><h1>Abay Zhakenov</h1><div class=subtitle>Theoretical condensed matter physics</div>
 <p>I’m a PhD candidate at Rutgers University, working with Natan Andrei. I study how a single spin at the end of a chain changes the behavior of the entire quantum system.</p>
 <p>I expect to defend in May 2027 and am looking for a postdoctoral position starting in Fall 2027.</p>
 <div class=links><a class=cv href="cv.pdf"><svg viewBox="0 0 24 24"><path d="M5 2H15L20 7V22H5ZM14 2V8H20M8 12H17M8 16H17"/></svg>View CV</a><a href="mailto:az417@physics.rutgers.edu"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 6L12 13L22 6"/></svg>Email</a><a href="https://scholar.google.com/citations?user=9oRfzvsAAAAJ&hl=en">Google Scholar</a><a href="https://arxiv.org/search/?searchtype=author&query=Zhakenov%2C+A">arXiv</a></div></div><img src="profile-photo.jpg" alt="Abay Zhakenov"></div>
-<figure aria-labelledby="chain-title">
-<div id="controls"><h3 id="chain-title">A spin at the edge</h3>
-<div class="buttons"><button id="flip">Flip a spin</button><button id="reset">Reset</button></div></div>
-<canvas role="img" aria-label="Alternating spins along a Heisenberg chain with a red impurity at its left edge."></canvas>
-<figcaption><div class="adjust"><label for="coupling">Impurity coupling</label><div class="track"><input type="range" id="coupling" min="0.2" max="3" step="0.01" value="0.95"><span>4/3</span></div><output for="coupling"></output></div>
-<div id="phase" aria-live="polite"></div>
-<p>Tap a spin in the chain to create two spinons. Move <i>J</i> across 4/3 to see how the screening changes. The animation is schematic.</p></figcaption></figure>
+<figure id="spin-chain" aria-labelledby="chain-title">
+<div id="controls"><h3 id="chain-title">A pulse at the edge</h3>
+<div class="buttons"><button id="flip">Launch pulse</button><button id="reset">Reset</button></div></div>
+<canvas id="chain" role="img" aria-label="Schematic alternating spin arrows above the simulated change in magnetization. The impurity is on the left."></canvas>
+<figcaption>
+<div class="sliders">
+<div><label for="coupling">Edge coupling <output id="jval"></output></label><input id="coupling" type="range" min="0" max="8" step="1" value="6"><div id="stops"></div></div>
+<div><label for="moment">Time <output id="clock"></output></label><input id="moment" type="range" min="0" max="360" step="1" value="0"><div class="ends"><span>0</span><span>18</span></div></div>
+</div>
+<p id="phase" aria-live="polite"></p>
+<p>Launch a pulse from site 20. Near <i>t</i> = 14, switch between <i>J</i> = 1 and 6 and watch the first three sites.</p>
+<details><summary>Physics behind the animation</summary>
+<p>The red spin is an impurity at the end of a 96-site Heisenberg chain. Its exchange with site 1 is <i>J</i>, in units of the bulk exchange. Above <i>J</i> = 4/3, a bound mode screens the impurity.</p>
+<p>The alternating arrows are schematic. Their size and intensity track the magnitude of the response. The curve below shows its sign and size on a fixed scale. Tap a site to read its value. Only the first 32 sites are shown.</p>
+<p>Each slider stop uses an independent ground-state simulation. A Gaussian magnetic field centered at site 20 (width 4, amplitude 0.05) prepares the chain at fixed total Sᶻ = 0. Switching off the field launches the pulse. Δm measures the change in local Sᶻ relative to the zero-field ground state, including the initial compensating background.</p>
+<p>These preliminary DMRG and real-time matrix product state calculations use S = σ/2, ℏ = 1, bond dimension 32 and time steps of 0.05. The incoming and reflected signals overlap. The smaller edge response does not identify a reflection point. Convergence and size checks near the threshold remain open.</p>
+<a href="https://arxiv.org/abs/2508.19334">Read about the model</a></details></figcaption></figure>
 <script src="chain.js" defer></script>
 <main><section id=research><h2>Research</h2><div><article><h3>What happens at the end of a spin chain?</h3><p>A single spin at the end of a Heisenberg chain acts as a qubit coupled to a bath of other spins. How much does that one spin contribute to the entropy of the whole chain?</p><p>Pradip Kattel, Natan Andrei and I used the Bethe ansatz to answer this question. Above a critical coupling, a mode binds to the edge. Every state of the chain belongs to one of two families, depending on whether that mode is occupied or empty.</p><p>Counting both families explains a puzzle from numerical studies. As the temperature rises, the impurity entropy can dip below zero before rising again.</p><a href="https://arxiv.org/abs/2508.19334">Read the Heisenberg chain paper</a></article>
 <article><h3>Impurity entropy beyond unitarity</h3><p>What happens to boundary entropy when time evolution is no longer unitary? In a Kondo model with parity–time symmetry, we found that the boundary entropy can change direction even when all the energies are real.</p><a href="https://arxiv.org/abs/2608.04083">Read the multichannel Kondo paper</a></article></div></section>
